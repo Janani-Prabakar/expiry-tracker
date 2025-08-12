@@ -979,10 +979,11 @@ export default function DashboardPage() {
                 e.preventDefault()
                 const formData = new FormData(e.target as HTMLFormElement)
                 const updatedItem: Item = {
-                  ...editingItem,
+                  id: editingItem.id,
                   name: formData.get('name') as string,
                   category: formData.get('category') as string,
                   expiryDate: formData.get('expiryDate') as string,
+                  status: editingItem.status,
                   daysUntilExpiry: Math.ceil((new Date(formData.get('expiryDate') as string).getTime() - new Date('2025-08-12').getTime()) / (1000 * 60 * 60 * 24))
                 }
                 
